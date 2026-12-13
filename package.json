@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Stadium ticketing with seat-by-seat view preview and an admin stadium builder",
   "engines": {
-    "node": ">=22.12"
+    "node": ">=20.19"
   },
   "scripts": {
     "dev": "node server/index.js",
