@@ -21,7 +21,7 @@ export default function App() {
         eventId={eventId}
       />
     );
-  } else if (segments[0] === 'order' && segments[1]) {
+  } else if ((segments[0] === 'order' || segments[0] === 'orders') && segments[1]) {
     page = <OrderPage orderId={segments[1]} />;
   } else if (segments[0] === 'admin') {
     page = <AdminPage />;
