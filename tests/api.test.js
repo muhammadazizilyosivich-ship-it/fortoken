@@ -12,10 +12,13 @@ const { createApp } = await import('../server/app.js');
 const { buildSeats, normalizeStadiumInput, seatPriceCents } = await import('../shared/layout.js');
 
 const app = createApp();
-const server = app.listen(0, '127.0.0.1');
+// Tests bind the IPv6 loopback only: the suite never listens on a public
+// interface, while the production entry point (server/index.js) listens on
+// 0.0.0.0:$PORT as the container proxy requires.
+const server = app.listen(0, '::1');
 await new Promise((resolve) => server.once('listening', resolve));
 const { port } = server.address();
-const base = `http://127.0.0.1:${port}`;
+const base = `http://[::1]:${port}`;
 
 test.after(() => {
   server.close();
